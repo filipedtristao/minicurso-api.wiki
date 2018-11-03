@@ -2,9 +2,11 @@
 
 <h2>Autenticação JWT</h2>
 
-Autenticação JWT (JSON Web Token) é uma forma de autenticação de padrão aberto que pode ser encontrado [aqui](https://tools.ietf.org/html/rfc7519). Na seção de autenticação de nossa aplicação, iremos gerar um token para nosso usuário. Uma vez que esse token é gerado, não precisamos mais consultar o nosso banco de dados para validar e nem obter informações sobre o usuário que está autenticado! Dessa forma, conseguimos deixar nossa api completamente stateless (ou seja, cada um dos pontos de entrada se torna independente e ao fazermos uma requisição ela vai ter um ciclo de vida com início meio e fim, sem manter dados).
+Autenticação JWT (JSON Web Token) é uma forma de autenticação de padrão aberto que pode ser encontrado [aqui](https://tools.ietf.org/html/rfc7519). Na nossa api, teremos um ponto de entrada onde iremos gerar um token para nosso usuário. 
 
-Mas como é possível validar as informações do usuário sem consultar nenhuma base? Isso é possível porque o dentro do próprio token há as informações necessárias para validação e os dados de nosso usuário. Isso será melhor explicado a seguir.
+Uma vez que esse token é gerado, ele deverá ser enviado em todas as chamadas da nossa aplicação, e internamente no nosso sistema, quando o token estiver presente não precisamos mais consultar o nosso banco de dados para validar e nem obter informações sobre o usuário que está autenticado! Dessa forma, conseguimos deixar nossa api completamente stateless (ou seja, cada um dos pontos de entrada se torna independente. Ao fazermos uma requisição ela vai ter um ciclo de vida com início meio e fim, sem manter dados de sessão e nem nada do tipo).
+
+Mas como validar as informações do usuário e verificar se ele está logado sem consultar nenhuma base? Isso é possível porque o dentro do próprio token que iremos enviar, há as informações necessárias para validação e os dados de nosso usuário. Isso será melhor explicado a seguir.
 
 <h3>Estrutura de um token JWT</h3>
 
