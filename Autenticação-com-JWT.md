@@ -43,7 +43,7 @@ Assim como o header, o payload trata-se de um objeto JSON codificado em Base64Ur
 }
 ```
 
-<b>Importante</b> Uma vez que o token pode ser facilmente decodificado, você não deve guardar nenhuma informação confidencial, como senha.
+Importante: Uma vez que o token pode ser facilmente decodificado, você não deve guardar nenhuma informação confidencial, como senha.
 
 <b>Signature</b>
 
